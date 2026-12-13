@@ -1,0 +1,141 @@
+[
+  {
+    "action": "post",
+    "body": {
+      "shift": "AM",
+      "trade": "布展",
+      "city": "湖城",
+      "begins": 60,
+      "ends": 160,
+      "grace": 20
+    },
+    "expect": {
+      "ends": 160
+    }
+  },
+  {
+    "action": "display",
+    "body": {
+      "touch": "x",
+      "worker": "林",
+      "shift": "AM",
+      "minute": 10
+    },
+    "expect": {
+      "cvr": 0.25
+    }
+  },
+  {
+    "action": "display",
+    "body": {
+      "touch": "y",
+      "worker": "林",
+      "shift": "AM",
+      "minute": 15
+    },
+    "expect": {
+      "support": 0
+    }
+  },
+  {
+    "action": "apply",
+    "body": {
+      "application": "a",
+      "worker": "林",
+      "shift": "AM",
+      "applied_at": 20
+    },
+    "expect": {
+      "credited": "y"
+    }
+  },
+  {
+    "action": "display",
+    "body": {
+      "touch": "z",
+      "worker": "林",
+      "shift": "AM",
+      "minute": 25
+    },
+    "error": "already_applied"
+  },
+  {
+    "action": "mature",
+    "body": {
+      "touch": "x",
+      "watermark": 180
+    },
+    "expect": {
+      "label": "missed"
+    }
+  },
+  {
+    "action": "mature",
+    "body": {
+      "touch": "y",
+      "watermark": 165
+    },
+    "expect": {
+      "label": "pending"
+    }
+  },
+  {
+    "action": "mature",
+    "body": {
+      "touch": "y",
+      "watermark": 180
+    },
+    "expect": {
+      "label": "missed"
+    }
+  },
+  {
+    "action": "clock",
+    "body": {
+      "application": "a",
+      "clock_in": 65,
+      "clock_out": 155,
+      "received": 200
+    },
+    "expect": {
+      "qualified": true
+    }
+  },
+  {
+    "action": "clock",
+    "body": {
+      "application": "a",
+      "clock_in": 64,
+      "clock_out": 156,
+      "received": 199
+    },
+    "error": "stale_clock"
+  },
+  {
+    "action": "post",
+    "body": {
+      "shift": "PM",
+      "trade": "布展",
+      "city": "湖城",
+      "begins": 240,
+      "ends": 320,
+      "grace": 15
+    },
+    "expect": {
+      "begins": 240
+    }
+  },
+  {
+    "action": "display",
+    "body": {
+      "touch": "p",
+      "worker": "陈",
+      "shift": "PM",
+      "minute": 215
+    },
+    "expect": {
+      "cvr": 0.333333,
+      "support": 2
+    }
+  }
+]
